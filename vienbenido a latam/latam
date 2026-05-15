@@ -1,0 +1,64 @@
+import random
+
+vidas = 3
+nivel = 1
+
+
+print("Bienvenido a latam")
+nombre = input("¿Cuál es tu nombre? ")
+
+print("Hola", nombre, "tienes", vidas, "vidas." "Buena suerte en tu aventura")
+
+
+
+while vidas > 0:
+    print("Estás en el nivel", nivel)
+
+    # aqui comienza el nivel 1
+    if nivel == 1:
+        decision = input("¿Quieres entrar en latam? (sí/no): ")
+        if decision == "si":
+            print("entras a latam")
+            nivel += 1
+        else:
+            print("decides no entrar, pierdes una vida")
+            vidas -= 1
+    
+    # aqui comienza el nivel 2
+    elif nivel == 2:
+        camino = input("Hay dos caminos: izquierda o derecha: ")
+
+        if camino == "izquierda":
+            print("Te encuentras con un policia con tenis, pierdes una vida y 500 pesos")
+            vidas -= 1
+        elif camino == "derecha":
+            print("Encuentras un tesoro, avanzas al siguiente nivel")
+            nivel += 1
+    # aqui comienza el nivel 3
+    elif nivel == 3:
+        print("Te encuentras a un ladron que te pide todas tus cosas")
+        accion = input("¿Quieres luchar o huir? ")
+
+        if accion == "luchar":
+            resultado= random.randint(1, 2)
+
+            if resultado == 1:
+                print("ganaste la batalla")
+                nivel += 1
+            else:
+                print("perdiste la batalla")
+                vidas -= 1
+        elif accion == "huir":
+            print("huyes del ladron, pierdes una vida")
+            vidas -= 1
+
+
+
+
+if vidas == 0:
+    print("Te has quedado sin vidas. Game Over.")
+
+jugar_otra_vez = input("¿Quieres jugar otra vez? (sí/no): ")
+
+if jugar_otra_vez == "si":
+    print("¡Genial! Comencemos de nuevo.")
